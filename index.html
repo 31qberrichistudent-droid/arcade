@@ -122,10 +122,7 @@
       font-weight: 800;
       font-size: 1rem;
       cursor: pointer;
-      transition: transform 0.15s;
     }
-
-    .play-now-btn:hover { transform: scale(1.04); }
 
     .section-title {
       padding: 0 5% 1rem;
@@ -353,13 +350,13 @@
   </div>
 
   <script>
-    (function () {
-      const games = [
-        { id: 'chess', title: 'Master Chess (AI / 2P)', cat: 'board multiplayer', icon: '♟️', bg: 'linear-gradient(135deg,#334155,#0f172a)' },
-        { id: 'basketball', title: 'Basketball Random', cat: 'sports arcade multiplayer', icon: '🏀', bg: 'linear-gradient(135deg,#ea580c,#7c2d12)' },
-        { id: 'soccer', title: 'Soccer Random', cat: 'sports arcade multiplayer', icon: '⚽', bg: 'linear-gradient(135deg,#65a30d,#365314)' },
-        { id: 'slope', title: 'Cyber Slope', cat: 'arcade', icon: '🌐', bg: 'linear-gradient(135deg,#16a34a,#14532d)' },
-        { id: 'tetris', title: 'Neon Tetris', cat: 'arcade board', icon: '🧱', bg: 'linear-gradient(135deg,#9333ea,#4c1d95)' },
-        { id: 'geodash', title: 'Geometry Dash', cat: 'arcade', icon: '🟥', bg: 'linear-gradient(135deg,#e11d48,#881337)' },
-        { id: '2048', title: '2048 Classic', cat: 'board', icon: '🔢', bg: 'linear-gradient(135deg,#d97706,#78350f)' },
-        { id: 'minesweeper', title: 'Minesweeper', cat: 'board', icon: '💣', bg: 'linear-gradient(135deg,#475569,#1e293b)' },
+    const games = [
+      { id: 'chess', title: 'Master Chess (AI / 2P)', cat: 'board multiplayer', icon: '♟️', bg: 'linear-gradient(135deg,#334155,#0f172a)' },
+      { id: 'basketball', title: 'Basketball Random', cat: 'sports arcade multiplayer', icon: '🏀', bg: 'linear-gradient(135deg,#ea580c,#7c2d12)' },
+      { id: 'soccer', title: 'Soccer Random', cat: 'sports arcade multiplayer', icon: '⚽', bg: 'linear-gradient(135deg,#65a30d,#365314)' },
+      { id: 'slope', title: 'Cyber Slope', cat: 'arcade', icon: '🌐', bg: 'linear-gradient(135deg,#16a34a,#14532d)' },
+      { id: 'tetris', title: 'Neon Tetris', cat: 'arcade board', icon: '🧱', bg: 'linear-gradient(135deg,#9333ea,#4c1d95)' },
+      { id: 'geodash', title: 'Geometry Dash', cat: 'arcade', icon: '🟥', bg: 'linear-gradient(135deg,#e11d48,#881337)' },
+      { id: '2048', title: '2048 Classic', cat: 'board', icon: '🔢', bg: 'linear-gradient(135deg,#d97706,#78350f)' },
+      { id: 'minesweeper', title: 'Minesweeper', cat: 'board', icon: '💣', bg: 'linear-gradient(135deg,#475569,#1e293b)' },
+      { id: 'flappy', title: 'Flappy Cyber', cat: 'arcade', icon: '🐦', bg: 'linear-gradient(135deg,#0284c7,#0c4a6e)' },
