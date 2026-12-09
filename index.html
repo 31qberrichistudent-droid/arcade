@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NovaArcade — 12 Playable Browser Games</title>
+  <style>
+    :root {
+      --bg-main: #0b0e14;
+      --bg-card: #151a24;
+      --accent: #6c5ce7;
+      --accent-glow: rgba(108, 92, 231, 0.4);
+      --text-main: #f1f5f9;
+      --text-muted: #94a3b8;
+      --border: #262f40;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg-main);
+      color: var(--text-main);
+      min-height: 100vh;
+    }
+
+    header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1rem 5%;
+      background: rgba(11, 14, 20, 0.95);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.5rem;
+      font-weight: 800;
+      background: linear-gradient(90deg, #a29bfe, #00cec9);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      cursor: pointer;
+    }
+
+    .search-bar {
+      flex: 1;
+      max-width: 420px;
+    }
+
+    .search-bar input {
+      width: 100%;
+      padding: 0.65rem 1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-main);
+      outline: none;
+    }
+
+    .search-bar input:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 12px var(--accent-glow);
+    }
+
+    .categories {
+      display: flex;
+      gap: 0.6rem;
+      padding: 1.2rem 5%;
+      overflow-x: auto;
+    }
+
+    .cat-btn {
+      padding: 0.5rem 1.1rem;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--bg-card);
+      color: var(--text-muted);
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 0.9rem;
+      transition: 0.2s;
+      white-space: nowrap;
+    }
+
+    .cat-btn.active, .cat-btn:hover {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .hero {
+      margin: 0.5rem 5% 2rem;
+      padding: 2rem 2.5rem;
+      border-radius: 20px;
+      background: linear-gradient(135deg, #1e1b4b 0%, #311042 100%);
+      border: 1px solid #3730a3;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1.5rem;
+    }
+
+    .hero h1 { font-size: 2rem; margin-bottom: 0.4rem; }
+    .hero p { color: #cbd5e1; max-width: 520px; margin-bottom: 1.2rem; }
+
+    .play-now-btn {
+      padding: 0.8rem 1.7rem;
+      border-radius: 12px;
+      border: none;
+      background: #00cec9;
+      color: #0b0e14;
+      font-weight: 800;
+      font-size: 1rem;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+
+    .play-now-btn:hover { transform: scale(1.04); }
+
+    .section-title {
+      padding: 0 5% 1rem;
+      font-size: 1.3rem;
+      font-weight: 700;
+    }
+
+    .game-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(215px, 1fr));
+      gap: 1.3rem;
+      padding: 0 5% 4rem;
+    }
+
+    .game-card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: transform 0.2s, border-color 0.2s;
+    }
+
+    .game-card:hover {
+      transform: translateY(-5px);
+      border-color: var(--accent);
+    }
+
+    .thumb {
+      height: 130px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.4rem;
+      position: relative;
+    }
+
+    .badge {
+      position: absolute;
+      top: 10px;
+      right: 10px;
+      background: rgba(0, 0, 0, 0.72);
+      padding: 3px 8px;
+      border-radius: 6px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      color: #00cec9;
+    }
+
+    .card-info { padding: 1rem; }
+    .card-info h3 { font-size: 1.05rem; margin-bottom: 0.3rem; }
+    .card-info span { font-size: 0.78rem; color: var(--text-muted); }
+
+    .modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 11, 0.95);
+      z-index: 9999;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 1rem;
+    }
+
+    .modal.open { display: flex; }
+
+    .modal-header {
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 0.8rem;
+      gap: 10px;
+    }
+
+    .btn-group { display: flex; gap: 8px; }
+
+    .restart-btn {
+      background: #00cec9;
+      color: #0b0e14;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 800;
+      cursor: pointer;
+    }
+
+    .close-btn {
+      background: #ef4444;
+      color: white;
+      border: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .game-stage {
+      background: #151a24;
+      border: 2px solid var(--border);
+      border-radius: 16px;
+      padding: 1.2rem;
+      width: 100%;
+      max-width: 720px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    canvas {
+      background: #0f172a;
+      border-radius: 10px;
+      border: 1px solid #334155;
+      max-width: 100%;
+      display: block;
+    }
+
+    .controls-hint {
+      margin-top: 0.8rem;
+      color: var(--text-muted);
+      font-size: 0.9rem;
+      text-align: center;
+    }
+
+    #chess-board {
+      display: grid;
+      grid-template-columns: repeat(8, 46px);
+      grid-template-rows: repeat(8, 46px);
+      border: 3px solid #334155;
+      user-select: none;
+    }
+    .sq {
+      width: 46px; height: 46px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.85rem; cursor: pointer;
+    }
+    .sq.light { background: #cbd5e1; color: #0f172a; }
+    .sq.dark { background: #475569; color: #0f172a; }
+    .sq.selected { background: #facc15 !important; }
+
+    #grid-2048 {
+      display: grid;
+      grid-template-columns: repeat(4, 72px);
+      gap: 10px;
+      background: #1e293b;
+      padding: 12px;
+      border-radius: 12px;
+    }
+    .tile-2048 {
+      width: 72px; height: 72px;
+      border-radius: 8px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1.45rem; font-weight: 800;
+      background: #334155; color: #fff;
+    }
+
+    #mine-grid {
+      display: grid;
+      grid-template-columns: repeat(8, 38px);
+      gap: 4px;
+    }
+    .mine-cell {
+      width: 38px; height: 38px;
+      background: #334155;
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; cursor: pointer; user-select: none;
+    }
+    .mine-cell.open { background: #1e293b; cursor: default; }
+
+    #ttt-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 95px);
+      gap: 10px;
+    }
+    .ttt-cell {
+      width: 95px; height: 95px;
+      background: #1e293b;
+      border-radius: 12px;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 2.8rem; font-weight: 800; cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo" id="logoBtn">⚡ NovaArcade</div>
+    <div class="search-bar">
+      <input type="text" id="searchInput" placeholder="Search 12 playable games..." />
+    </div>
+  </header>
+
+  <div class="categories" id="categoryBar">
+    <button class="cat-btn active" data-cat="all">🔥 All Games (12)</button>
+    <button class="cat-btn" data-cat="sports">🏀 Sports</button>
+    <button class="cat-btn" data-cat="board">♟️ Strategy & Puzzle</button>
+    <button class="cat-btn" data-cat="arcade">🕹️ Arcade</button>
+    <button class="cat-btn" data-cat="multiplayer">👥 2 Player</button>
+  </div>
+
+  <section class="hero">
+    <div>
+      <h1>Featured: Basketball Random 🏀</h1>
+      <p>12 full games built right into one page! Click any card below or jump straight into Basketball Random.</p>
+      <button class="play-now-btn" id="heroPlayBtn">▶ Play Basketball Random</button>
+    </div>
+    <div style="font-size: 4.5rem;">🏀♟️🧱</div>
+  </section>
+
+  <h2 class="section-title">All Playable Games</h2>
+  <main class="game-grid" id="gameGrid"></main>
+
+  <div class="modal" id="gameModal">
+    <div class="modal-header">
+      <h2 id="modalTitle">Game</h2>
+      <div class="btn-group">
+        <button class="restart-btn" id="restartGameBtn">↻ Restart</button>
+        <button class="close-btn" id="closeModalBtn">✖ Exit</button>
+      </div>
+    </div>
+    <div class="game-stage" id="gameStage"></div>
+  </div>
+
+  <script>
+    (function () {
+      const games = [
+        { id: 'chess', title: 'Master Chess (AI / 2P)', cat: 'board multiplayer', icon: '♟️', bg: 'linear-gradient(135deg,#334155,#0f172a)' },
+        { id: 'basketball', title: 'Basketball Random', cat: 'sports arcade multiplayer', icon: '🏀', bg: 'linear-gradient(135deg,#ea580c,#7c2d12)' },
+        { id: 'soccer', title: 'Soccer Random', cat: 'sports arcade multiplayer', icon: '⚽', bg: 'linear-gradient(135deg,#65a30d,#365314)' },
+        { id: 'slope', title: 'Cyber Slope', cat: 'arcade', icon: '🌐', bg: 'linear-gradient(135deg,#16a34a,#14532d)' },
+        { id: 'tetris', title: 'Neon Tetris', cat: 'arcade board', icon: '🧱', bg: 'linear-gradient(135deg,#9333ea,#4c1d95)' },
+        { id: 'geodash', title: 'Geometry Dash', cat: 'arcade', icon: '🟥', bg: 'linear-gradient(135deg,#e11d48,#881337)' },
+        { id: '2048', title: '2048 Classic', cat: 'board', icon: '🔢', bg: 'linear-gradient(135deg,#d97706,#78350f)' },
+        { id: 'minesweeper', title: 'Minesweeper', cat: 'board', icon: '💣', bg: 'linear-gradient(135deg,#475569,#1e293b)' },
